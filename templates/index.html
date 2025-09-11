@@ -7,7 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- CSS do app -->
     <link rel="stylesheet" href="/static/style.css">
+    <!-- CSS do Flatpickr (ESSENCIAL para não quebrar o calendário) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
   </head>
   <body>
     <!-- fundo fixo -->
@@ -21,7 +25,7 @@
       <p>Escolha o período e exporte o CSV.</p>
     </header>
 
-    <main class="card">
+    <main class="card" id="card">
       <form action="/exportar" method="post" autocomplete="off">
         <div class="grid">
           <div>
@@ -42,16 +46,28 @@
           </div>
         </div>
 
-        <!-- removidos inputs escondidos da UI; fixamos no backend -->
         <button class="btn-primary" type="submit">Exportar CSV</button>
       </form>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
-      // Flatpickr sem criar elementos extras
-      flatpickr("#data_inicio", { dateFormat: "d/m/Y", allowInput: true, clickOpens: true });
-      flatpickr("#data_fim", { dateFormat: "d/m/Y", allowInput: true, clickOpens: true });
+      // prende o calendário dentro do card e evita que ele vá para o fim da página
+      const card = document.querySelector('#card');
+      flatpickr("#data_inicio", {
+        dateFormat: "d/m/Y",
+        allowInput: true,
+        clickOpens: true,
+        static: true,
+        appendTo: card
+      });
+      flatpickr("#data_fim", {
+        dateFormat: "d/m/Y",
+        allowInput: true,
+        clickOpens: true,
+        static: true,
+        appendTo: card
+      });
     </script>
   </body>
 </html>
