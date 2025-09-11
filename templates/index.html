@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relatório Magazord – Extrator</title>
+    <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+      body { padding: 1rem; }
+      .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+      @media (min-width: 900px) {
+        .grid { grid-template-columns: 1fr 1fr; }
+      }
+      .card { border: 1px solid #e8e8e8; border-radius: 12px; padding: 1rem; }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Extrator de Pedidos (Magazord)</h1>
+      <p>Escolha o período e os parâmetros. Ao enviar, o CSV é baixado automaticamente.</p>
+      <form action="/exportar" method="post">
+        <div class="grid">
+          <div class="card">
+            <h3>Período</h3>
+            <label>Data início
+              <input id="data_inicio" name="data_inicio" type="text" placeholder="dd/mm/aaaa" required>
+            </label>
+            <label>Data fim
+              <input id="data_fim" name="data_fim" type="text" placeholder="dd/mm/aaaa" required>
+            </label>
+            <small>Timezone: America/São Paulo (UTC-03:00)</small>
+          </div>
+
+          <div class="card">
+            <h3>Parâmetros da requisição</h3>
+
+            <label for="limit">Itens por página (limit)</label>
+            <select name="limit" id="limit" required>
+              <option value="50">50</option>
+              <option value="100" selected>100</option>
+              <option value="200">200</option>
+            </select>
+
+            <fieldset>
+              <legend>Direção da ordenação (orderDirection)</legend>
+              <label>
+                <input type="radio" name="orderDirection" value="desc" checked>
+                desc (mais recentes primeiro)
+              </label>
+              <label>
+                <input type="radio" name="orderDirection" value="asc">
+                asc (mais antigos primeiro)
+              </label>
+            </fieldset>
+
+            <label>
+              <input type="checkbox" name="incluirNascimento" />
+              Incluir <strong>data de nascimento</strong> (faz chamadas extras à API de pessoa)
+            </label>
+            <small>Se marcado, o app vai detectar o ID da pessoa no relatório e consultar <code>/api/v2/site/pessoa/{id}</code> para preencher <em>dataNascimento</em>.</small>
+          </div>
+        </div>
+        <button type="submit">Exportar CSV</button>
+      </form>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+      flatpickr("#data_inicio", { dateFormat: "d/m/Y", allowInput: true });
+      flatpickr("#data_fim", { dateFormat: "d/m/Y", allowInput: true });
+    </script>
+  </body>
+</html>
