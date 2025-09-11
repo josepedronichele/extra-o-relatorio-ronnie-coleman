@@ -22,16 +22,16 @@
     </header>
 
     <main class="card">
-      <form action="/exportar" method="post">
+      <form action="/exportar" method="post" autocomplete="off">
         <div class="grid">
           <div>
             <label>Data início
-              <input id="data_inicio" name="data_inicio" type="text" placeholder="dd/mm/aaaa" required>
+              <input id="data_inicio" name="data_inicio" type="text" placeholder="dd/mm/aaaa" required autocomplete="off" inputmode="none">
             </label>
           </div>
           <div>
             <label>Data fim
-              <input id="data_fim" name="data_fim" type="text" placeholder="dd/mm/aaaa" required>
+              <input id="data_fim" name="data_fim" type="text" placeholder="dd/mm/aaaa" required autocomplete="off" inputmode="none">
             </label>
           </div>
           <div class="full">
@@ -42,18 +42,16 @@
           </div>
         </div>
 
-        <!-- fixos -->
-        <input type="hidden" name="limit" value="100">
-        <input type="hidden" name="orderDirection" value="desc">
-
+        <!-- removidos inputs escondidos da UI; fixamos no backend -->
         <button class="btn-primary" type="submit">Exportar CSV</button>
       </form>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
-      flatpickr("#data_inicio", { dateFormat: "d/m/Y", allowInput: true });
-      flatpickr("#data_fim", { dateFormat: "d/m/Y", allowInput: true });
+      // Flatpickr sem criar elementos extras
+      flatpickr("#data_inicio", { dateFormat: "d/m/Y", allowInput: true, clickOpens: true });
+      flatpickr("#data_fim", { dateFormat: "d/m/Y", allowInput: true, clickOpens: true });
     </script>
   </body>
 </html>
