@@ -10,21 +10,19 @@
 html,body{height:100%}
 body{
   margin:0;
-  min-height:100vh;            /* ocupa a tela sem exceder */
+  min-height:100vh;
   font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
   background: var(--rc-blue);
   color: var(--fg);
   overflow-x:hidden;
-  overflow-y:auto;             /* só scrolla se realmente precisar */
+  overflow-y:auto;
 }
 
-/* esconde de vez qualquer hidden que algum browser resolva renderizar bugado */
-input[type="hidden"]{ display:none !important; width:0 !important; height:0 !important; opacity:0 !important; pointer-events:none !important; }
-
-/* fundo fixo corrigido (sem empurrar a página) */
+/* fundo fixo corrigido */
 .bg-words {
   position: fixed;
   inset: 0;
+  z-index: 0; /* fica atrás de tudo */
   pointer-events: none;
   opacity: .12;
   font-family: 'Anton', Impact, sans-serif;
@@ -44,8 +42,8 @@ input[type="hidden"]{ display:none !important; width:0 !important; height:0 !imp
   transform: rotate(-15deg);
 }
 
-/* header */
-.hero{ padding:42px 20px 8px; text-align:center; }
+/* header e card acima do fundo */
+.hero{ padding:42px 20px 8px; text-align:center; position:relative; z-index:1; }
 .chip-centered{
   display:inline-block;
   padding:8px 18px;
@@ -66,13 +64,20 @@ input[type="hidden"]{ display:none !important; width:0 !important; height:0 !imp
 /* card */
 .card{
   width:min(980px, 92vw);
-  margin:18px auto 24px;       /* reduzido para evitar “rabo” de página */
+  margin:18px auto 24px;
   background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.08));
   border:1px solid rgba(255,255,255,.18);
   border-radius:20px;
   padding:22px;
   backdrop-filter: blur(6px);
   box-shadow: 0 10px 40px rgba(0,0,0,.15);
+  position:relative;
+  z-index:1;
+}
+
+/* garante que o popup do flatpickr fique por cima e dentro do card */
+.flatpickr-calendar{
+  z-index: 5 !important;
 }
 
 /* grid form */
