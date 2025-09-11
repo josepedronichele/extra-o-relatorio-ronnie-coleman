@@ -16,20 +16,31 @@ body{
   overflow-x:hidden;
 }
 
-.bg-words{
-  position:fixed; inset:0;
-  display:grid; place-items:center;
-  pointer-events:none;
-  opacity:.12;
-  font-family:'Anton', Impact, sans-serif;
-  font-size:11vw;
-  letter-spacing:.05em;
-  text-transform:uppercase;
-  color:#fff;
-  mix-blend-mode:overlay;
-}
-.bg-words > div{ transform:rotate(-15deg); white-space:nowrap; }
+/* fundo fixo corrigido */
+.bg-words {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 11vw;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #fff;
+  mix-blend-mode: overlay;
 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bg-words > div {
+  white-space: nowrap;
+  transform: rotate(-15deg);
+}
+
+/* header */
 .hero{ padding:42px 20px 8px; text-align:center; }
 .chip-centered{
   display:inline-block;
@@ -41,10 +52,14 @@ body{
   font-weight:800;
 }
 .hero h1{
-  margin:10px 0 4px; font-family:'Anton', Impact, sans-serif; font-size:44px; letter-spacing:.02em;
+  margin:10px 0 4px;
+  font-family:'Anton', Impact, sans-serif;
+  font-size:44px;
+  letter-spacing:.02em;
 }
 .hero p{ margin:0; color:var(--muted) }
 
+/* card */
 .card{
   width:min(980px, 92vw);
   margin:18px auto 60px;
@@ -56,13 +71,19 @@ body{
   box-shadow: 0 10px 40px rgba(0,0,0,.15);
 }
 
-.grid{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px; }
+/* grid form */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap:16px;
+}
 .grid .full{ grid-column: 1/-1; }
 
 label{ display:block; font-weight:600; margin-bottom:2px }
 input{
   width:100%; padding:12px 14px; border-radius:12px;
-  border:1px solid rgba(255,255,255,.22); background:rgba(0,0,0,.15);
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(0,0,0,.15);
   color:#fff; outline:none;
 }
 input::placeholder{ color:rgba(255,255,255,.6) }
@@ -77,7 +98,9 @@ input::placeholder{ color:rgba(255,255,255,.6) }
   border:none;
   border-radius:16px;
   background:linear-gradient(180deg, var(--rc-yellow), #D9A700);
-  color:#1d1400; font-weight:800; letter-spacing:.02em;
+  color:#1d1400;
+  font-weight:800;
+  letter-spacing:.02em;
   box-shadow: 0 8px 24px rgba(0,0,0,.25);
   cursor:pointer;
 }
