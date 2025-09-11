@@ -10,13 +10,18 @@
 html,body{height:100%}
 body{
   margin:0;
+  min-height:100vh;            /* ocupa a tela sem exceder */
   font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
   background: var(--rc-blue);
   color: var(--fg);
   overflow-x:hidden;
+  overflow-y:auto;             /* só scrolla se realmente precisar */
 }
 
-/* fundo fixo corrigido */
+/* esconde de vez qualquer hidden que algum browser resolva renderizar bugado */
+input[type="hidden"]{ display:none !important; width:0 !important; height:0 !important; opacity:0 !important; pointer-events:none !important; }
+
+/* fundo fixo corrigido (sem empurrar a página) */
 .bg-words {
   position: fixed;
   inset: 0;
@@ -34,7 +39,6 @@ body{
   justify-content: center;
   overflow: hidden;
 }
-
 .bg-words > div {
   white-space: nowrap;
   transform: rotate(-15deg);
@@ -62,7 +66,7 @@ body{
 /* card */
 .card{
   width:min(980px, 92vw);
-  margin:18px auto 60px;
+  margin:18px auto 24px;       /* reduzido para evitar “rabo” de página */
   background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.08));
   border:1px solid rgba(255,255,255,.18);
   border-radius:20px;
