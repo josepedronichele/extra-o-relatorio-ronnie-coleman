@@ -1,0 +1,12 @@
+[
+  {
+    "nome": "José Pedro",
+    "usuario": "jose",
+    "senha": "1234"
+  },
+  {
+    "nome": "Maria Silva",
+    "usuario": "maria",
+    "senha": "abcd"
+  }
+]
