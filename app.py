@@ -6,7 +6,11 @@ from typing import Dict, Any, List, Optional
 
 import pandas as pd
 import requests
-from flask import Flask, render_template, request, send_file, jsonify, abort
+from flask import (
+    Flask, render_template, request, send_file,
+    jsonify, abort, redirect, url_for, session
+)
+import json
 
 # ------- Config -------
 TZ_OFFSET = "-03:00"  # America/Sao_Paulo
@@ -17,6 +21,39 @@ MAGAZORD_SENHA = os.getenv("MAGAZORD_SENHA", "S%czHQuI0g@7")
 API_URL_PEDIDO = os.getenv("MAGAZORD_API_URL", "https://symplee.painel.magazord.com.br/api/v2/site/pedido")
 BASE_URL = os.getenv("MAGAZORD_BASE_URL", "https://symplee.painel.magazord.com.br")
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(__name__, template_folder=os.path.join(BASE_DIR, "templates"), static_folder=os.path.join(BASE_DIR, "static"))
+app.secret_key = os.getenv("SECRET_KEY", "segredo123")  # chave para sessões
+
+# ------- Funções de login simples -------
+def load_users():
+    with open(os.path.join(BASE_DIR, "users.json"), "r", encoding="utf-8") as f:
+        return json.load(f)
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        usuario = request.form["usuario"]
+        senha = request.form["senha"]
+        for u in load_users():
+            if u["usuario"] == usuario and u["senha"] == senha:
+                session["usuario"] = u["usuario"]
+                session["nome"] = u["nome"]
+                return redirect(url_for("index"))
+        return render_template("login.html", erro="Usuário ou senha inválidos")
+    return render_template("login.html")
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
+
+@app.before_request
+def require_login():
+    if request.endpoint not in ("login", "static") and "usuario" not in session:
+        return redirect(url_for("login"))
+
+# ------- Funções Magazord -------
 def token_api() -> str:
     credenciais = f"{MAGAZORD_TOKEN}:{MAGAZORD_SENHA}"
     return base64.b64encode(credenciais.encode()).decode()
@@ -119,9 +156,7 @@ def enrich_with_birthdate(df: pd.DataFrame) -> pd.DataFrame:
     df["dataNascimento"] = ids.map(lambda x: cache.get(x, {}).get("dataNascimento") if x else None)
     return df
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-app = Flask(__name__, template_folder=os.path.join(BASE_DIR, "templates"), static_folder=os.path.join(BASE_DIR, "static"))
-
+# ------- Rotas -------
 @app.get("/")
 def index():
     return render_template("index.html")
@@ -139,7 +174,6 @@ def exportar():
         di_iso = br_to_iso_day_start(data_inicio)
         df_iso = br_to_iso_day_end(data_fim)
 
-        # fixos
         df = buscar_pedidos(di_iso, df_iso, limit=100, order_dir="desc")
 
         if incluir_nascimento:
